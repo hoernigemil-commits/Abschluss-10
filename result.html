@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Ergebnisse – Abschlussfeier</title>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 20px;
+    }
+    li {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Live-Ergebnisse</h1>
+
+  <ul id="results"></ul>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjdWVdTGo3fGDKwtlv8yNGbVwiphyw2_I",
+      authDomain: "klasseabshluss.firebaseapp.com",
+      databaseURL: "https://klasseabshluss-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "klasseabshluss",
+      storageBucket: "klasseabshluss.firebasestorage.app",
+      messagingSenderId: "825077638998",
+      appId: "1:825077638998:web:2d8d27f4278198e41d18f7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const list = document.getElementById("results");
+
+    db.ref("outfitVotes").on("value", snapshot => {
+      list.innerHTML = "";
+      const data = snapshot.val();
+
+      if (!data) return;
+
+      for (let name in data) {
+        const li = document.createElement("li");
+        li.textContent = `${name}: ${data[name]} Stimmen`;
+        list.appendChild(li);
+      }
+    });
+  </script>
+
+</body>
+</html>
